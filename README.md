@@ -12,6 +12,8 @@
   </p>
 </div>
 
+> **Branch `fix/preview1-random-get`**: the splicer no longer replaces `wasi_snapshot_preview1.random_get` with an `unreachable` stub unless the `random` feature is disabled, so OpenSSL entropy (RSA/EC public key validation in `crypto.subtle.importKey`) goes through the preview1 adapter to `wasi:random` instead of trapping. Fixes [#334](https://github.com/bytecodealliance/ComponentizeJS/issues/334). Test: `test/builtins/crypto-import-key.js`. Reproducer: [cadivus/ComponentizeJS-reproducer](https://github.com/cadivus/ComponentizeJS-reproducer/tree/webcrypto-rsa-importkey-trap). The code change alone (without this note) is on `fix/preview1-random-get-external`.
+
 ## Overview
 
 Provides a Mozilla SpiderMonkey embedding that takes as input a JavaScript source file and a WebAssembly Component [WIT World](https://github.com/WebAssembly/component-model/blob/main/design/mvp/WIT.md),
